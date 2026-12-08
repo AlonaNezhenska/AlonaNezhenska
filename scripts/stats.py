@@ -1,14 +1,11 @@
-"""GitHub in numbers: the two stats cards on my profile.
+"""The streak card on my profile.
 
-Drawn from the same public contributions calendar as the night city, so every number on the
-profile agrees, plus the GitHub API for commits, pull requests, repos and languages.
-Runs every morning in .github/workflows/stats.yml. A token in GITHUB_TOKEN is optional (it
-only raises the API rate limit).
+Drawn from the same public contributions calendar as the night city, so the numbers agree.
+Runs every morning in .github/workflows/profile.yml.
 
 usage: python scripts/stats.py [user] [out_dir]
 """
 import datetime as dt
-import json
 import os
 import re
 import sys
@@ -23,13 +20,7 @@ FONT = "font-family=\"'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif\""
 
 def get(url, accept="application/vnd.github+json"):
     h = {"User-Agent": "profile-stats", "Accept": accept}
-    if os.environ.get("GITHUB_TOKEN"):
-        h["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
     return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30).read().decode("utf-8")
-
-
-def api(path):
-    return json.loads(get("https://api.github.com" + path))
 
 
 # ---------- the contributions calendar (same parsing as city.py) ----------
@@ -67,66 +58,12 @@ while i >= 0 and days[i][1]:
     i -= 1
 cur_start = days[i + 1][0] if cur else None
 
-# ---------- the API ----------
-user = api(f"/users/{USER}")
-repos = [r for r in api(f"/users/{USER}/repos?per_page=100&type=owner") if not r["fork"]]
-langs = {}
-for r in repos:
-    try:
-        for k, v in api(f"/repos/{USER}/{r['name']}/languages").items():
-            langs[k] = langs.get(k, 0) + v
-    except Exception:
-        pass
-for k in ("HTML", "CSS", "Jupyter Notebook", "Batchfile", "Shell", "Dockerfile"):   # markup and glue, not languages I write in
-    langs.pop(k, None)
-top = sorted(langs.items(), key=lambda kv: -kv[1])[:5]
-lang_total = sum(v for _, v in top) or 1
-
-
-def search(q):
-    try:
-        return api(f"/search/issues?q={q}&per_page=1")["total_count"]
-    except Exception:
-        return None
-
-
-prs = search(f"author:{USER}+type:pr")
-issues = search(f"author:{USER}+type:issue")
-try:
-    commits = json.loads(get(f"https://api.github.com/search/commits?q=author:{USER}&per_page=1"))["total_count"]
-except Exception:
-    commits = None
-
 fmt = lambda n: "–" if n is None else f"{n:,}"
 short = lambda d: f"{d.day} {d.strftime('%b')}"
 today = dt.date.today()
 updated = f"updated {today.day} {today.strftime('%b %Y')}"
-LC = [LIME, PINK, CYAN, VIOLET, AMBER]
 
-# ---------- card 1: Alona's GitHub ----------
-W1, H1 = 360, 190
-rows = [("Contributions, last year", total, LIME), ("Commits", commits, PINK), ("Pull requests", prs, CYAN),
-        ("Issues", issues, VIOLET), ("Public repos", user.get("public_repos"), AMBER)]
-s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W1}" height="{H1}" viewBox="0 0 {W1} {H1}" {FONT} role="img" '
-     f'aria-label="{USER} on GitHub: {total} contributions in the last year, {fmt(commits)} commits, {fmt(prs)} pull requests, {user.get("public_repos")} public repos">',
-     f'<rect x=".5" y=".5" width="{W1-1}" height="{H1-1}" rx="14" fill="{BG}" stroke="{LINE}"/>',
-     f'<text x="22" y="34" font-size="17" font-weight="700" fill="{LIME}">Alona\'s GitHub</text>']
-for k, (label, val, col) in enumerate(rows):
-    y = 60 + k * 21
-    s.append(f'<circle cx="27" cy="{y-4}" r="4" fill="{col}"/><text x="40" y="{y}" font-size="13" fill="{INK}">{label}</text>'
-             f'<text x="{W1-22}" y="{y}" font-size="13" font-weight="700" fill="{INK}" text-anchor="end">{fmt(val)}</text>')
-# languages bar
-x, y = 22, 168
-for k, (name, v) in enumerate(top):
-    w = (W1 - 44) * v / lang_total
-    s.append(f'<rect x="{x:.1f}" y="{y-10}" width="{max(w-2,1):.1f}" height="6" rx="3" fill="{LC[k]}"><title>{name} {100*v/lang_total:.0f}%</title></rect>')
-    x += w
-legend = " · ".join(f"{n} {100*v/lang_total:.0f}%" for n, v in top[:4])
-s.append(f'<text x="22" y="{y+10}" font-size="10.5" fill="{MUTED}">{legend}</text>')
-s.append("</svg>")
-open(os.path.join(OUT, "stats.svg"), "w", encoding="utf-8").write("\n".join(s))
-
-# ---------- card 2: streak ----------
+# ---------- the streak card ----------
 W2, H2 = 470, 190
 c1, c2, c3 = 80, W2 / 2, W2 - 80
 first = days[0][0]
@@ -152,5 +89,4 @@ s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W2}" height="{H2}" viewBo
      f'<text x="{W2-16}" y="{H2-12}" font-size="10" fill="{MUTED}" text-anchor="end">{active} active days · {updated}</text>',
      "</svg>"]
 open(os.path.join(OUT, "streak.svg"), "w", encoding="utf-8").write("\n".join(s))
-print(f"stats: {total} contributions, streak {cur} (best {best}), commits {commits}, PRs {prs}, issues {issues}, "
-      f"repos {user.get('public_repos')}, languages {top}")
+print(f"streak card: {total} contributions, streak {cur} (best {best})")

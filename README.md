@@ -96,7 +96,6 @@ Pick your role and see the projects that fit it best.
 ### 📊 GitHub in numbers
 
 <p align="center">
-  <img height="170" src="assets/stats.svg" alt="My GitHub: contributions in the last year, commits, pull requests, issues, public repos and top languages"/>
   <img height="170" src="assets/streak.svg" alt="Contributions in the last year, current streak and longest streak"/>
 </p>
 <img src="assets/city.svg" width="100%" alt="Night city made from my GitHub contributions: each building is a week, each lit window a day, and my pixel cat runs across the rooftops"/>
