@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190" viewBox="0 0 360 190" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif" role="img" aria-label="AlonaNezhenska on GitHub: 290 contributions in the last year, 175 commits, 7 pull requests, 17 public repos">
+<rect x=".5" y=".5" width="359" height="189" rx="14" fill="#0b0a10" stroke="#24212d"/>
+<text x="22" y="34" font-size="17" font-weight="700" fill="#b6ff3b">Alona's GitHub</text>
+<circle cx="27" cy="56" r="4" fill="#b6ff3b"/><text x="40" y="60" font-size="13" fill="#f4f1ea">Contributions, last year</text><text x="338" y="60" font-size="13" font-weight="700" fill="#f4f1ea" text-anchor="end">290</text>
+<circle cx="27" cy="77" r="4" fill="#ff4fa3"/><text x="40" y="81" font-size="13" fill="#f4f1ea">Commits</text><text x="338" y="81" font-size="13" font-weight="700" fill="#f4f1ea" text-anchor="end">175</text>
+<circle cx="27" cy="98" r="4" fill="#3fd8ff"/><text x="40" y="102" font-size="13" fill="#f4f1ea">Pull requests</text><text x="338" y="102" font-size="13" font-weight="700" fill="#f4f1ea" text-anchor="end">7</text>
+<circle cx="27" cy="119" r="4" fill="#a98bff"/><text x="40" y="123" font-size="13" fill="#f4f1ea">Issues</text><text x="338" y="123" font-size="13" font-weight="700" fill="#f4f1ea" text-anchor="end">63</text>
+<circle cx="27" cy="140" r="4" fill="#ffb03a"/><text x="40" y="144" font-size="13" fill="#f4f1ea">Public repos</text><text x="338" y="144" font-size="13" font-weight="700" fill="#f4f1ea" text-anchor="end">17</text>
+<rect x="22.0" y="158" width="270.5" height="6" rx="3" fill="#b6ff3b"><title>JavaScript 86%</title></rect>
+<rect x="294.5" y="158" width="21.8" height="6" rx="3" fill="#ff4fa3"><title>Java 8%</title></rect>
+<rect x="318.3" y="158" width="10.5" height="6" rx="3" fill="#3fd8ff"><title>Python 4%</title></rect>
+<rect x="330.8" y="158" width="4.1" height="6" rx="3" fill="#a98bff"><title>Swift 2%</title></rect>
+<rect x="337.0" y="158" width="1.0" height="6" rx="3" fill="#ffb03a"><title>TypeScript 0%</title></rect>
+<text x="22" y="178" font-size="10.5" fill="#8a8597">JavaScript 86% · Java 8% · Python 4% · Swift 2%</text>
+</svg>
