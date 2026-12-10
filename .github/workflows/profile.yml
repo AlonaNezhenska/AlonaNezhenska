@@ -1,10 +1,10 @@
 name: Refresh profile stats
 
-# Every morning, pull my contributions once and redraw everything from that: the streak
+# Every few hours, pull my contributions once and redraw everything from that: the streak
 # card and the night city. Then all the numbers on the profile match and are today's.
 on:
   schedule:
-    - cron: "0 6 * * *"     # every day at 06:00 UTC (6am in winter, 7am in summer in the UK)
+    - cron: "17 */3 * * *"  # every 3 hours, so work merged during the day shows up the same day
   workflow_dispatch:         # lets you run it by hand from the Actions tab
   push:
     paths:

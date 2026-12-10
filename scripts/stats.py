@@ -1,7 +1,7 @@
 """The streak card on my profile.
 
 Drawn from the same public contributions calendar as the night city, so the numbers agree.
-Runs every morning in .github/workflows/profile.yml.
+Runs every few hours in .github/workflows/profile.yml.
 
 usage: python scripts/stats.py [user] [out_dir]
 """
